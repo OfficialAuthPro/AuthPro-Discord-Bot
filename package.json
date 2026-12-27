@@ -1,0 +1,17 @@
+{
+  "name": "authpro-discord-bot",
+  "version": "1.0.0",
+  "description": "AuthPro Seller API Discord bot",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "discord.js": "^14.29.0"
+  }
+}
