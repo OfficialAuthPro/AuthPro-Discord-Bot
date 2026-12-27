@@ -63,4 +63,15 @@ async function run(interaction, params, onSuccess) {
     return reply(interaction, result.embed, { files: result.files || [] });
 }
 
-module.exports = { command, scope, code, success, failure, info, reply, file, sellerKey, run };
+// Commands that delete many things at once need confirm: True, so a misclick can't wipe an application.
+const confirmOption = (builder) =>
+    builder.addBooleanOption((option) => option.setName("confirm").setDescription("Set to True to confirm. This cannot be undone.").setRequired(true));
+
+function runConfirmed(interaction, params, onSuccess) {
+    if (interaction.options.getBoolean("confirm") !== true) {
+        return reply(interaction, failure("Nothing was deleted. Run the command again with confirm: True."));
+    }
+    return run(interaction, params, onSuccess);
+}
+
+module.exports = { command, scope, code, success, failure, info, reply, file, sellerKey, run, confirmOption, runConfirmed };

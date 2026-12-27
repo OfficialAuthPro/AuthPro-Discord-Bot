@@ -18,9 +18,8 @@ module.exports = {
         if (applications.some((app) => app.application === application)) return reply(interaction, failure(`The application ${application} already exists.`));
         if (applications.some((app) => app.sellerkey === sellerkey)) return reply(interaction, failure("This seller key has already been added."));
 
-        // Looking up a key that can't exist checks the seller key: a wrong one answers "Seller key is invalid".
-        const check = await seller(sellerkey, { type: "verify", key: `bot-check-${crypto.randomUUID()}` });
-        if (!check.success && check.message !== "Key not found") {
+        const check = await seller(sellerkey, { type: "setseller" });
+        if (!check.success) {
             return reply(interaction, failure(check.message).addFields([{ name: "Note:", value: "Your seller key is most likely invalid, or the Seller API is turned off." }]));
         }
 

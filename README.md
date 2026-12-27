@@ -33,18 +33,27 @@ We provide **no support** for hosting this bot. If this page and the documentati
 
 | Group | Commands |
 | --- | --- |
-| Settings | `/add-application` `/select-application` `/remove-application` `/set-license-mask` |
-| Licenses | `/add-license` `/delete-license` `/verify-license` `/license-info` `/ban-license` `/unban-license` `/set-license-note` |
-| Users | `/add-user` `/delete-user` `/verify-user` `/ban-user` `/unban-user` `/extend-user` `/reset-password` `/reset-user` `/assign-user-variable` `/retrieve-user-variable` |
-| Variables | `/add-variable` `/edit-variable` `/retrieve-variable` |
-| Blacklists | `/add-blacklist` `/delete-blacklist` |
+| Settings | `/add-application` `/select-application` `/remove-application` `/set-license-mask` `/pause-application` `/unpause-application` |
+| Licenses | `/add-license` `/delete-license` `/verify-license` `/license-info` `/ban-license` `/unban-license` `/set-license-note` `/delete-unused-licenses` `/delete-used-licenses` `/delete-all-licenses` |
+| Users | `/add-user` `/delete-user` `/verify-user` `/ban-user` `/unban-user` `/extend-user` `/reset-password` `/reset-user` `/assign-user-variable` `/retrieve-user-variable` `/delete-expired-users` `/delete-all-users` |
+| Variables | `/add-variable` `/edit-variable` `/retrieve-variable` `/delete-variable` `/delete-all-variables` |
+| Blacklists | `/add-blacklist` `/delete-blacklist` `/delete-all-blacklists` |
+| Whitelists | `/add-whitelist` `/delete-whitelist` `/delete-all-whitelists` |
+| Chats | `/add-channel` `/delete-channel` |
+| Files | `/delete-file` `/delete-files` |
+| Webhooks | `/create-webhook` `/delete-webhook` `/delete-all-webhooks` |
 | Sessions | `/kill-session` `/kill-all-sessions` |
+| Logs | `/delete-all-logs` |
 | Resellers | `/get-reseller-balance` `/add-reseller-balance` |
-| Utilities | `/add-application-hash` `/reset-application-hash` `/fetch` `/help` |
+| Utilities | `/fetch-application-stats` `/add-application-hash` `/reset-application-hash` `/fetch` `/help` |
+
+Commands that delete many things at once (`/delete-all-…`, `/delete-unused-licenses`, `/delete-used-licenses`, `/delete-expired-users`, `/delete-files`) need `confirm: True`; without it nothing is deleted.
+
+`/pause-application` stops sign-ins and freezes key time, so customers lose none while it is paused. `/unpause-application` undoes both.
 
 `/add-license` remembers its last expiry, level, amount, character set and note, so after the first time you can run it without options. It uses the mask set with `/set-license-mask`, or AuthPro's own key format if none is set. Up to 20 keys at a time.
 
-`/fetch` sends every license, user or session as a JSON or text file.
+`/fetch` sends every license, user, session, variable, blacklist or whitelist entry, chat channel, file, webhook or client log as a JSON or text file.
 
 ## Adding a command
 
