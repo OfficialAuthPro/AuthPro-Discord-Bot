@@ -8,8 +8,6 @@ Discord bot for [AuthPro](https://authpro.cc), the hosted license key and accoun
 
 We provide **no support** for hosting this bot. If this page and the documentation aren't enough, learn more about Node.js and Discord bots first.
 
-AuthPro is hosted only. It can't be self-hosted.
-
 ## Requirements
 
 - Node.js 22.13 or newer. The only package is discord.js; storage uses SQLite built into Node.js.
